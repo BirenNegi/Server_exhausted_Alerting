@@ -1,6 +1,7 @@
-**Server_exhausted_Alerting Readme**
+# Server_exhausted_Alerting Readme
 
-# Install as a persistent scheduled task
+# Manage Scripts
+#Install as a persistent scheduled task
 .\Install-IOPSMonitorTask.ps1 `
     -Action Install `
     -DiscordWebhookUrl "https://discord.com/api/webhooks/1493927969155186728/Boq-T_zllAo-OhC-eFjyf9FDY9SCVbQKB2GEhazamihKdAhooO1xcq5yq3Vm9ua20WWX" `
@@ -9,22 +10,22 @@
     -AlertCooldownMinutes 1
 
 
-# Check status anytime
+#Check status anytime
 .\Install-IOPSMonitorTask.ps1 -Action Status
 
 
-# Run it interactively for testing
+#Run it interactively for testing
 .\Watch-HyperVIOPS.ps1 -DiscordWebhookUrl "https://discord.com/api/webhooks/..." -IOPSThreshold 500
 
 
-# Get the live logs 
+#Get the live logs 
 Get-Content "C:\scripts\HyperV-IOPS-Monitor.log" -Wait -Tail 20
 
 
-# If remote excution issue run this to bypass 
+#If remote excution issue run this to bypass 
 Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope CurrentUser
 
-# Stop and start task 
+#Stop and start task 
 Stop-ScheduledTask  -TaskName "HyperV-IOPS-Monitor"
 Start-ScheduledTask -TaskName "HyperV-IOPS-Monitor"
 Get-ScheduledTask -TaskName "*H*"
@@ -32,7 +33,7 @@ Get-ScheduledTask -TaskName "*H*"
 
 
 
-# Check current assigned value 
+#Check current assigned value 
 Get-ScheduledTask -TaskName "HyperV-IOPS-Monitor" | 
     Select-Object -ExpandProperty Actions | 
     Select-Object -ExpandProperty Arguments
@@ -40,22 +41,22 @@ Get-ScheduledTask -TaskName "HyperV-IOPS-Monitor" |
 
 
 
-################################ Discord ############################
+#                                    Discord ############################
 
 
-# check discord if working manualy hit
+#check discord if working manualy hit
 Invoke-RestMethod -Uri "https://discord.com/api/webhooks/1493927969155186728/Boq-T_zllAo-OhC-eFjyf9FDY9SCVbQKB2GEhazamihKdAhooO1xcq5yq3Vm9ua20WWX" `
     -Method Post `
     -Body '{"content":"test from admin account"}' `
     -ContentType 'application/json'
 
 
-# See your adapters
+#See your adapters
 Get-NetAdapter | Select Name, Status
 
-# Disable IPv6 on the active adapter (replace "Ethernet" with your adapter name)
+#Disable IPv6 on the active adapter (replace "Ethernet" with your adapter name)
 Disable-NetAdapterBinding -Name "Ethernet" -ComponentID ms_tcpip6
 Enable-NetAdapterBinding -Name "Wi-Fi" -ComponentID ms_tcpip6
 
-# Then test again
+#Then test again
 Test-NetConnection -ComputerName discord.com -Port 443
