@@ -1,6 +1,6 @@
 **Server_exhausted_Alerting Readme**
 
-#Install as a persistent scheduled task
+# Install as a persistent scheduled task
 .\Install-IOPSMonitorTask.ps1 `
     -Action Install `
     -DiscordWebhookUrl "https://discord.com/api/webhooks/1493927969155186728/Boq-T_zllAo-OhC-eFjyf9FDY9SCVbQKB2GEhazamihKdAhooO1xcq5yq3Vm9ua20WWX" `
@@ -9,7 +9,7 @@
     -AlertCooldownMinutes 1
 
 
-#Check status anytime
+# Check status anytime
 .\Install-IOPSMonitorTask.ps1 -Action Status
 
 
@@ -21,10 +21,10 @@
 Get-Content "C:\scripts\HyperV-IOPS-Monitor.log" -Wait -Tail 20
 
 
-#if remote excution issue run this to bypass 
+# If remote excution issue run this to bypass 
 Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope CurrentUser
 
-#stop and start task 
+# Stop and start task 
 Stop-ScheduledTask  -TaskName "HyperV-IOPS-Monitor"
 Start-ScheduledTask -TaskName "HyperV-IOPS-Monitor"
 Get-ScheduledTask -TaskName "*H*"
@@ -32,7 +32,7 @@ Get-ScheduledTask -TaskName "*H*"
 
 
 
-#check current assigned value 
+# Check current assigned value 
 Get-ScheduledTask -TaskName "HyperV-IOPS-Monitor" | 
     Select-Object -ExpandProperty Actions | 
     Select-Object -ExpandProperty Arguments
@@ -43,8 +43,7 @@ Get-ScheduledTask -TaskName "HyperV-IOPS-Monitor" |
 ################################ Discord ############################
 
 
-
-#check discord if working manualy hit
+# check discord if working manualy hit
 Invoke-RestMethod -Uri "https://discord.com/api/webhooks/1493927969155186728/Boq-T_zllAo-OhC-eFjyf9FDY9SCVbQKB2GEhazamihKdAhooO1xcq5yq3Vm9ua20WWX" `
     -Method Post `
     -Body '{"content":"test from admin account"}' `
